@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ShapeStudio, un atelier de dessin vectoriel manuel. Composez vos illustrations avec des formes géométriques.">
+<title>ShapeStudio — Atelier de dessin</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo"><i></i><i></i><i></i></div><div><strong>Shape<span>Studio</span></strong><small>ATELIER VECTORIEL</small></div></div>
+  <div class="docName"><span data-icon="file"></span><input id="docName" aria-label="Nom du dessin" value="Dessin sans titre" maxlength="70"><span id="saveDot" class="saved-dot"></span></div>
+  <div class="top-actions">
+    <button class="icon-button" id="undo" title="Annuler (Ctrl+Z)" aria-label="Annuler" data-icon="undo"></button><button class="icon-button" id="redo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" data-icon="redo"></button>
+    <div class="vline"></div>
+    <button class="button secondary" id="save"><span data-icon="save"></span><span class="action-text">Enregistrer</span></button>
+    <button class="button primary" id="export"><span data-icon="download"></span><span>Exporter</span></button>
+    <button class="icon-button mobile-panel" id="togglePanel" title="Propriétés" data-icon="sliders" aria-label="Afficher les propriétés"></button>
+  </div>
+</header>
+<main class="app">
+<aside class="tools" aria-label="Outils de dessin">
+  <div class="tools-head">OUTILS</div><div id="toolsList"></div>
+  <div class="tool-divider"></div>
+  <button class="tool" id="help" title="Aide et raccourcis"><span class="tool-icon" data-icon="help"></span><span>Aide</span></button>
+</aside>
+<section class="center">
+  <div class="workspace-toolbar">
+    <div class="workspace-title"><span class="workspace-icon" data-icon="artboard"></span><span>Plan de travail</span><span class="dim device-hide" id="docDimensions">960 × 640 px</span></div>
+    <div class="view-actions"><button class="small-button" id="grid" title="Afficher la grille"><span data-icon="grid"></span><span class="device-hide">Grille</span></button><button class="small-button" id="snap" title="Aimantation à la grille" aria-pressed="false"><span data-icon="magnet"></span><span class="device-hide">Aimantation</span></button><button class="small-button" id="fit" title="Ajuster à l'écran" data-icon="fit" aria-label="Ajuster à l'écran"></button></div>
+  </div>
+  <div id="workspace" class="workspace">
+      <svg id="artboard" width="960" height="640" viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" aria-label="Toile de dessin">
+        <defs><pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dedff0" stroke-width="1"/></pattern></defs>
+        <rect id="paper" x="0" y="0" width="960" height="640" fill="white"/>
+        <rect id="gridArea" x="0" y="0" width="960" height="640" fill="url(#gridPattern)" pointer-events="none" visibility="hidden"/>
+        <g id="drawing"></g><g id="selection"></g>
+      </svg>
+      <div id="emptyHint" class="empty-hint"><div class="hint-symbol"><span></span><span></span><span></span></div><strong>À vous de créer !</strong><p>Choisissez une forme, puis dessinez-la sur la toile.</p></div>
+      <div class="toast" id="toast" role="status"></div>
+  </div>
+  <div class="bottom-bar">
+    <div class="status"><span class="live-dot"></span><span id="status">Prêt à dessiner</span><span class="device-hide separator">·</span><span class="device-hide" id="shapeCount">0 forme</span></div>
+    <div class="zoom"><button id="zoomOut" class="icon-button" data-icon="minus" aria-label="Zoom arrière"></button><input id="zoomRange" type="range" min="10" max="250" step="5" aria-label="Zoom"><button id="zoomIn" class="icon-button" data-icon="plus" aria-label="Zoom avant"></button><button id="zoomValue" class="zoom-value" title="Réinitialiser le zoom">100 %</button></div>
+  </div>
+</section>
+<aside class="inspector" id="inspector">
+  <div class="inspector-title"><h2>Propriétés</h2><button class="icon-button" id="newDoc" title="Nouveau dessin" data-icon="new" aria-label="Nouveau dessin"></button><button class="icon-button mobile-panel" id="closePanel" title="Fermer" data-icon="close"></button></div>
+  <div class="selection-summary"><div class="selection-mark" id="selectionIcon" data-icon="cursor"></div><div><strong id="selectionTitle">Aucune sélection</strong><small id="selectionSubtitle">Style des nouvelles formes</small></div></div>
+  <div class="inspector-scroll">
+  <section class="panel-section">
+    <h3>Apparence</h3>
+    <div class="property-row"><label for="fill">Remplissage</label><div class="color-field"><input type="color" id="fill" value="#fbbf77"><span id="fillText">#FBBF77</span><button id="noFill" class="none-color" title="Sans remplissage" aria-label="Sans remplissage">∅</button></div></div>
+    <div class="property-row"><label for="stroke">Contour</label><div class="color-field"><input type="color" id="stroke" value="#202331"><span id="strokeText">#202331</span><button id="noStroke" class="none-color" title="Sans contour" aria-label="Sans contour">∅</button></div></div>
+    <div class="property-row color-caption"><label>Palette</label><button class="text-btn" id="paletteTarget" title="Changer la cible de la palette">Remplissage</button></div><div class="palette" id="palette"></div>
+    <div class="property-row"><label for="strokeWidth">Épaisseur</label><div class="number-field"><input type="number" id="strokeWidth" min="0" max="80" step="0.5" value="4"><span>px</span></div></div>
+    <div class="property-row"><label for="opacity">Opacité</label><strong class="value" id="opacityValue">100 %</strong></div><input type="range" id="opacity" min="0" max="100" value="100" aria-label="Opacité">
+    <div class="property-row"><label for="radius">Arrondi</label><div class="number-field"><input type="number" id="radius" min="0" max="500" step="1" value="16"><span>px</span></div></div>
+    <div class="property-row" id="sidesRow" hidden><label for="sides">Côtés</label><div class="number-field"><input id="sides" type="number" min="3" max="20" value="5"></div></div>
+    <div class="property-row" id="curveRow" hidden><label for="bend">Courbure</label><div class="number-field"><input id="bend" type="number" min="-200" max="200" value="50"><span>%</span></div></div>
+  </section>
+  <section class="panel-section">
+    <h3>Transformation</h3>
+    <div class="geometry"><label>X<div class="number-field"><input id="posX" type="number" step="1" disabled><span>px</span></div></label><label>Y<div class="number-field"><input id="posY" type="number" step="1" disabled><span>px</span></div></label><label>L<div class="number-field"><input id="width" type="number" min="1" step="1" disabled><span>px</span></div></label><label>H<div class="number-field"><input id="height" type="number" min="1" step="1" disabled><span>px</span></div></label></div>
+    <div class="property-row"><label for="rotation">Rotation</label><div class="number-field"><input type="number" id="rotation" step="1" disabled><span>°</span></div></div>
+    <div class="section-label">Alignement</div><div class="button-grid" id="alignBtns"></div>
+    <div class="section-label">Ordre des formes</div><div class="button-grid" id="orderBtns"></div>
+    <div class="object-actions"><button class="button secondary" id="duplicate" disabled><span data-icon="copy"></span>Dupliquer</button><button class="button danger" id="delete" disabled aria-label="Supprimer"><span data-icon="trash"></span></button></div>
+  </section>
+  <section class="panel-section layers-section">
+    <div class="section-heading"><h3>Calques</h3><span class="count-tag" id="layerCount">0</span></div>
+    <div id="layers" class="layers"><p class="muted">Les formes apparaîtront ici.</p></div>
+  </section>
+  <section class="panel-section">
+    <h3>Document</h3><div class="geometry"><label>Largeur<div class="number-field"><input type="number" id="pageW" min="100" max="4000" value="960"><span>px</span></div></label><label>Hauteur<div class="number-field"><input type="number" id="pageH" min="100" max="4000" value="640"><span>px</span></div></label></div>
+    <div class="property-row"><label for="pageColor">Fond</label><div class="color-field"><input id="pageColor" type="color" value="#ffffff"><span id="pageColorText">#FFFFFF</span></div></div>
+    <button class="button secondary wide" id="openProject"><span data-icon="folder"></span>Ouvrir un projet</button><input type="file" id="fileInput" accept=".json,.shapestudio" hidden>
+  </section>
+  </div>
+</aside>
+</main>
+<dialog id="exportDialog"><form method="dialog" class="modal"><div class="modal-head"><h2>Exporter le dessin</h2><button class="icon-button" value="cancel" data-icon="close" aria-label="Fermer"></button></div><p>Choisissez le format de votre illustration.</p><div class="export-formats"><label><input type="radio" name="format" value="png" checked><span><strong>PNG</strong><small>Image matricielle</small></span></label><label><input type="radio" name="format" value="svg"><span><strong>SVG</strong><small>Fichier vectoriel</small></span></label></div><label class="checkbox-row"><input type="checkbox" id="transparent" checked> Fond transparent</label><label class="property-row">Échelle PNG <select id="scale"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label><p class="muted" id="exportSize"></p><button class="button primary wide" id="download" type="button"><span data-icon="download"></span>Télécharger</button></form></dialog>
+<dialog id="helpDialog"><form method="dialog" class="modal"><div class="modal-head"><h2>Créer dans ShapeStudio</h2><button class="icon-button" value="cancel" data-icon="close" aria-label="Fermer"></button></div><p>Choisissez un outil, puis cliquez ou faites glisser sur la toile pour dessiner. Sélectionnez une forme pour la déplacer, la redimensionner ou la tourner. Maintenez Maj pour sélectionner plusieurs formes ou dessiner un carré/cercle.</p><p>Sur mobile, choisissez les formes dans la barre du haut et ouvrez les propriétés via l'icône de réglages.</p><div class="shortcuts"><span>Annuler / Rétablir</span><kbd>Ctrl/⌘ Z / Maj Z</kbd><span>Copier / Coller</span><kbd>Ctrl/⌘ C / V</kbd><span>Dupliquer</span><kbd>Ctrl/⌘ D</kbd><span>Supprimer</span><kbd>Suppr.</kbd><span>Tout sélectionner</span><kbd>Ctrl/⌘ A</kbd><span>Déplacer la vue</span><kbd>Espace + glisser</kbd><span>Déplacer d'un pixel</span><kbd>Flèches</kbd></div><button class="button primary wide" value="cancel">Compris !</button></form></dialog>
+<script src="./app.js"></script>
+</body></html>
