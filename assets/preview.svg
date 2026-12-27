@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f8f6ff"/><stop offset="1" stop-color="#eee9ff"/>
+    </linearGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#b9a7ef" opacity=".56"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <path d="M726 0h474v630H623Q760 530 692 334 633 161 726 0Z" fill="#e1d7fd"/>
+  <rect x="665" y="0" width="535" height="630" fill="url(#dots)" opacity=".8"/>
+  <!-- Signature ShapeStudio -->
+  <g transform="translate(68 70)">
+    <rect width="85" height="85" rx="24" fill="#e9e1ff"/>
+    <circle cx="30" cy="29" r="19" fill="#ffd080" stroke="#26233c" stroke-width="3.5"/>
+    <rect x="42" y="30" width="31" height="31" rx="7" transform="rotate(13 57.5 45.5)" fill="#9ee3c8" stroke="#26233c" stroke-width="3.5"/>
+    <rect x="14" y="47" width="29" height="29" rx="6" transform="rotate(-13 28.5 61.5)" fill="#bca8ff" stroke="#26233c" stroke-width="3.5"/>
+  </g>
+  <text x="68" y="232" font-family="DejaVu Sans" font-size="63" font-weight="bold" letter-spacing="-2" fill="#28243d">Shape<tspan fill="#7254da">Studio</tspan></text>
+  <text x="69" y="292" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#7254da">ATELIER DE DESSIN VECTORIEL</text>
+  <text x="68" y="361" font-family="DejaVu Sans" font-size="37" font-weight="bold" fill="#28243d">Dessine. Assemble.</text>
+  <text x="68" y="408" font-family="DejaVu Sans" font-size="37" font-weight="bold" fill="#28243d">Crée à ta façon.</text>
+  <text x="69" y="476" font-family="DejaVu Sans" font-size="22" fill="#635d7b">Formes géométriques · Export PNG &amp; SVG</text>
+  <text x="69" y="514" font-family="DejaVu Sans" font-size="22" fill="#635d7b">Gratuit · Sans IA · Dans ton navigateur</text>
+  <path d="M70 557h513" stroke="#d7cdef" stroke-width="2"/>
+  <text x="69" y="586" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#8a6fd0">boucherba.github.io/shapestudio/</text>
+  <!-- Composition abstraite inspirée des outils, pas un dessin préfabriqué -->
+  <g transform="translate(685 97)">
+    <rect x="13" y="14" width="444" height="454" rx="28" fill="#bca9eb" opacity=".55"/>
+    <rect width="444" height="454" rx="28" fill="white" stroke="#c8b9ed" stroke-width="2"/>
+    <rect x="0" y="0" width="444" height="55" rx="28" fill="#f3efff"/>
+    <rect x="0" y="30" width="444" height="25" fill="#f3efff"/>
+    <circle cx="27" cy="27" r="6" fill="#f992ac"/><circle cx="47" cy="27" r="6" fill="#ffd969"/><circle cx="67" cy="27" r="6" fill="#9ee3c8"/>
+    <rect x="97" y="20" width="147" height="14" rx="7" fill="#ded6f5"/>
+    <rect x="367" y="15" width="58" height="25" rx="8" fill="#7254da"/>
+    <path d="M0 55h444" stroke="#e6dff3" stroke-width="2"/>
+    <rect x="13" y="69" width="51" height="367" rx="13" fill="#f6f4fb"/>
+    <g fill="none" stroke="#74678f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m27 88 22 16-10 2-4 10z" fill="#e8dcff" stroke="#7254da"/>
+      <rect x="26" y="137" width="25" height="18" rx="3"/>
+      <circle cx="38.5" cy="188" r="12"/>
+      <path d="m39 220 15 24H24z"/>
+      <path d="m39 267 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+      <path d="M26 327 51 310"/>
+      <path d="M26 357q12-19 25 0"/>
+    </g>
+    <rect x="79" y="69" width="350" height="322" rx="14" fill="#faf9fd" stroke="#eee9f8" stroke-width="2"/>
+    <g transform="translate(106 92)">
+      <rect x="20" y="21" width="111" height="100" rx="22" fill="#fbbf77" stroke="#26233c" stroke-width="5.5" transform="rotate(-11 75.5 71)"/>
+      <circle cx="207" cy="83" r="61" fill="#bba8ff" stroke="#26233c" stroke-width="5.5"/>
+      <path d="M77 139 133 247H21z" fill="#9ee3c8" stroke="#26233c" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M225 138 239 168 273 172 248 196 254 229 225 214 195 229 201 196 176 172 210 168Z" fill="#f992ac" stroke="#26233c" stroke-width="5.5" stroke-linejoin="round" transform="rotate(10 225 182)"/>
+      <g transform="rotate(-11 75.5 71)" stroke="#7254da" stroke-width="2.5" fill="white">
+        <rect x="10" y="11" width="131" height="120" fill="none"/>
+        <path d="M75.5 11v-19" fill="none"/><circle cx="75.5" cy="-13" r="5"/>
+        <rect x="5" y="6" width="10" height="10" rx="2"/><rect x="136" y="6" width="10" height="10" rx="2"/>
+        <rect x="5" y="126" width="10" height="10" rx="2"/><rect x="136" y="126" width="10" height="10" rx="2"/>
+      </g>
+    </g>
+    <g transform="translate(94 410)">
+      <rect width="24" height="24" rx="5" fill="#26233c"/><rect x="34" width="24" height="24" rx="5" fill="#fbbf77"/><rect x="68" width="24" height="24" rx="5" fill="#ffd969"/><rect x="102" width="24" height="24" rx="5" fill="#f992ac"/><rect x="136" width="24" height="24" rx="5" fill="#bba8ff"/><rect x="170" width="24" height="24" rx="5" fill="#9ee3c8"/><rect x="204" width="24" height="24" rx="5" fill="#a0d7ff"/>
+      <rect x="272" y="10" width="42" height="5" rx="2.5" fill="#d8cee9"/>
+      <circle cx="295" cy="12.5" r="6" fill="#7254da"/>
+    </g>
+  </g>
+</svg>
