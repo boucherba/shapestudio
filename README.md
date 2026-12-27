@@ -1,5 +1,9 @@
 # 🎨 ShapeStudio
 
+![ShapeStudio — atelier de dessin vectoriel](assets/preview.png)
+
+**[🚀 Ouvrir gratuitement ShapeStudio](https://boucherba.github.io/shapestudio/)**
+
 **ShapeStudio** est un logiciel de dessin vectoriel en ligne, gratuit, conçu pour créer des illustrations manuellement à partir de formes géométriques simples.
 
 Il permet de composer des personnages, des véhicules, des animaux, des objets, des pictogrammes et des illustrations cartoon en assemblant, modifiant et superposant des formes.
@@ -7,6 +11,22 @@ Il permet de composer des personnages, des véhicules, des animaux, des objets, 
 L'application est réalisée en **HTML, CSS, JavaScript et SVG**, fonctionne directement dans le navigateur et ne nécessite ni serveur applicatif, ni base de données, ni installation de bibliothèque.
 
 > **Vous êtes l'artiste.** ShapeStudio ne génère pas d'images par intelligence artificielle et ne propose pas de dessins préfabriqués imposés. Chaque illustration commence sur une toile vierge.
+
+## ✨ Fonctionnalités principales
+
+| Fonctionnalité | Description |
+| --- | --- |
+| 🖊️ Dessin géométrique | 12 outils de création : rectangle, carré, rectangle arrondi, cercle, ellipse, triangle, polygone, ligne, courbe, forme libre, étoile et cœur. |
+| 🎨 Styles | Remplissage, contour, palette personnalisable, épaisseur, opacité et arrondi. |
+| 📐 Transformations | Déplacement, redimensionnement, rotation et valeurs numériques précises. |
+| 🧩 Composition | Sélection multiple, duplication, suppression, calques, superposition et alignement. |
+| 🔍 Plan de travail | Grille, aimantation, zoom, déplacement de la vue et dimensions du document. |
+| ↩️ Historique | Annuler, rétablir, copier et coller avec les raccourcis clavier. |
+| 💾 Projets | Sauvegarde locale, téléchargement et réouverture des fichiers projet JSON. |
+| 📤 Export | PNG avec fond transparent ou coloré, échelle réglable et SVG vectoriel. |
+| 📱 Interface responsive | Adaptation aux ordinateurs, tablettes et smartphones. |
+| 🌐 Partage | Métadonnées Open Graph et bannière pour les aperçus de liens Discord et les réseaux compatibles. |
+| 🔒 Fonctionnement local | Sans compte, sans base de données, sans génération d'images par IA. |
 
 ## Sommaire
 
@@ -24,6 +44,7 @@ L'application est réalisée en **HTML, CSS, JavaScript et SVG**, fonctionne dir
 - [Utilisation sur tablette et smartphone](#utilisation-sur-tablette-et-smartphone)
 - [Publication sur GitHub Pages](#publication-sur-github-pages)
 - [Organisation du projet](#organisation-du-projet)
+- [Aperçu de partage](#aperçu-de-partage-discord-et-réseaux-sociaux)
 - [Confidentialité et limites](#confidentialité-et-limites)
 - [Dépannage](#dépannage)
 
@@ -393,14 +414,17 @@ Pour la procédure officielle de publication, consultez la [documentation GitHub
 
 ## Organisation du projet
 
-Les fichiers suivants doivent rester dans le même répertoire :
+Conservez cette organisation des fichiers :
 
 ```text
 shapestudio/
 ├── index.html    # Structure de l'éditeur, menus et panneaux
 ├── style.css     # Apparence, mise en page et adaptation aux écrans
 ├── app.js        # Outils et manipulations SVG, historique, sauvegarde et export
-└── README.md     # Documentation du projet
+├── README.md     # Documentation du projet
+└── assets/       # Image et source SVG de l’aperçu de partage
+    ├── preview.png
+    └── preview.svg
 ```
 
 ### Technologies
@@ -437,6 +461,25 @@ Aucune bibliothèque externe n'est nécessaire au fonctionnement du projet.
 | Le PNG est trop grand. | Réduisez l'échelle d'export ou les dimensions du document. |
 | Le panneau Propriétés a disparu sur mobile. | Ouvrez-le avec le bouton de réglages de la barre supérieure. |
 | GitHub Pages affiche une erreur 404. | Vérifiez que le déploiement est terminé, que la branche et le dossier choisis sont corrects et que le fichier index.html est à leur racine. |
+
+## Aperçu de partage (Discord et réseaux sociaux)
+
+Le site comprend des métadonnées Open Graph et Twitter Card définies directement dans le fichier HTML. Lorsqu'un service prend en charge les aperçus de liens, il peut afficher le titre, la description et une image en plus de l'adresse du site.
+
+- **Titre :** ShapeStudio — Crée tes illustrations vectorielles
+- **URL :** https://boucherba.github.io/shapestudio/
+- **Image :** `assets/preview.png` (PNG 1200 × 630 px)
+- **Couleur du thème :** violet `#7254DA`
+
+Pour activer l'aperçu sur GitHub Pages :
+
+1. Mettre à jour `index.html` dans le dépôt et importer le dossier `assets/` avec son fichier `preview.png`.
+2. Attendre la fin du déploiement GitHub Pages.
+3. Vérifier que l'image est accessible directement à l'adresse https://boucherba.github.io/shapestudio/assets/preview.png.
+4. Partager le lien du site dans un nouveau message Discord. Les aperçus automatiques doivent être autorisés dans le salon et dans les paramètres du client.
+5. Si un ancien aperçu est conservé en cache, attendre son renouvellement ou essayer un lien avec un paramètre, par exemple `https://boucherba.github.io/shapestudio/?v=2`. Cette astuce peut aider mais ne garantit pas la purge du cache Discord.
+
+Si le nom du compte ou du dépôt GitHub change, modifier les URL absolues des balises Open Graph, Twitter Card et canonical. L'image de partage n'est ni insérée dans la toile ni exportée avec les illustrations.
 
 ---
 
